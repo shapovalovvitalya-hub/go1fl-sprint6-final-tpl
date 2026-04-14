@@ -13,7 +13,8 @@ import (
 
 // IndexHandler is the handler for the root path "/"
 func IndexHandler(w http.ResponseWriter, r *http.Request) {
-	http.ServeFile(w, r, "../index.html")
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	http.ServeFile(w, r, "index.html")
 }
 
 // UploadHandler is the handler for the "/upload" path, which processes file uploads
